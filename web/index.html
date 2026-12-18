@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local AI Podcast Production Studio</title>
+  <link rel="stylesheet" href="/static/css/studio.css" />
+</head>
+<body>
+  <!-- Auth Overlay -->
+  <div id="auth-overlay" class="auth-overlay hidden">
+    <form id="login-form" class="auth-card">
+      <div class="brand-mark">
+        <span class="pulse-dot"></span>
+        <span>PODCAST STUDIO</span>
+      </div>
+      <h1>Studio Sign In</h1>
+      <p class="muted">Private local audio production suite on port 8686.</p>
+      <label>
+        <span>Username</span>
+        <input id="login-username" type="text" value="studio" required autocomplete="username" />
+      </label>
+      <label>
+        <span>Password</span>
+        <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter studio password" />
+      </label>
+      <div id="login-error" class="error-text hidden"></div>
+      <button type="submit" class="btn primary full">Enter Studio</button>
+    </form>
+  </div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🎙️</div>
+        <div>
+          <div class="brand-title">Podcast Studio</div>
+          <div class="brand-sub">Local · Private · Multi-Host</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-view="dashboard"><span>📊</span> Dashboard</button>
+        <button class="nav-item" data-view="new-episode"><span>✨</span> New Episode</button>
+        <button class="nav-item" data-view="documents"><span>📚</span> Document Library</button>
+        <button class="nav-item" data-view="hosts"><span>🎭</span> Hosts &amp; Voice Casting</button>
+        <button class="nav-item" data-view="script-editor"><span>📝</span> Script Editor</button>
+        <button class="nav-item" data-view="audio-studio"><span>🎚️</span> Audio Studio</button>
+        <button class="nav-item" data-view="queue"><span>⚙️</span> Production Queue</button>
+        <button class="nav-item" data-view="episodes"><span>🎧</span> Episode Library</button>
+        <button class="nav-item" data-view="settings"><span>🛠️</span> Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="telemetry-mini" id="sidebar-telemetry">
+          <div class="tel-row"><span>Unified RAM</span><span id="tel-ram">--</span></div>
+          <div class="bar"><div id="tel-ram-bar" class="bar-fill"></div></div>
+          <div class="tel-row"><span>GPU GTT</span><span id="tel-gtt">--</span></div>
+          <div class="bar"><div id="tel-gtt-bar" class="bar-fill accent"></div></div>
+        </div>
+        <div class="ws-status" id="ws-status">
+          <span class="dot offline" id="ws-dot"></span>
+          <span id="ws-label">Connecting...</span>
+        </div>
+        <button id="logout-btn" class="btn ghost small full" style="margin-top:8px;">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Studio Dashboard</h2>
+          <p id="view-subtitle" class="muted">Hardware telemetry, active pipelines, and recent productions</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="active-workers-pill" class="pill">0 Active Workers</span>
+          <button id="unload-workers-btn" class="btn ghost small" title="Unload ephemeral GPU workers to free unified memory">Unload Workers</button>
+          <button class="btn primary small" data-goto="new-episode">+ New Episode</button>
+        </div>
+      </header>
+
+      <section id="view-container" class="view-container"></section>
+    </main>
+  </div>
+
+  <div id="toast-stack" class="toast-stack"></div>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

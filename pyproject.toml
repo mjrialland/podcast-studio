@@ -1,0 +1,26 @@
+[project]
+name = "podcast-studio"
+version = "0.1.0"
+description = "Local AI Podcast Production Studio"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "python-multipart>=0.0.9",
+    "pypdf>=5.0.0",
+    "pdfplumber>=0.11.0",
+    "python-docx>=1.1.0",
+    "beautifulsoup4>=4.12.0",
+    "pypdfium2>=4.30.0",
+    "bcrypt>=4.1.0",
+    "numpy>=2.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

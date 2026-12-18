@@ -1,0 +1,17 @@
+FROM registry.fedoraproject.org/fedora-minimal:latest
+
+RUN microdnf install -y git cmake gcc-c++ make vulkan-loader-devel glslang glslang-devel glslc spirv-tools spirv-headers-devel && \
+    microdnf clean all
+
+WORKDIR /opt
+RUN git clone --depth 1 --recurse-submodules https://github.com/ServeurpersoCom/acestep.cpp.git && \
+    cd acestep.cpp && \
+    mkdir build && cd build && \
+    cmake .. -DGGML_VULKAN=ON && \
+    cmake --build . --config Release -j16 && \
+    cp ace-lm ace-synth ace-server /usr/local/bin/ && \
+    find . -name "libggml*.so*" -exec cp -P {} /usr/local/lib64/ \; && \
+    echo "/usr/local/lib64" > /etc/ld.so.conf.d/local-ggml.conf && ldconfig && \
+    rm -rf /opt/acestep.cpp
+
+WORKDIR /work
